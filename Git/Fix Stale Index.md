@@ -14,6 +14,21 @@ warning: could not open directory 'path/to/an/unexistent/directory/': No such fi
 ```shell
 rm .git/index
 git reset
+git status
 ```
 
 Первая команда удаляет индекс, а вторая — пересобирает его заново, поэтому может потребовать некоторое время.
+
+Если это не главное working tree — то индекс ищется по-другому. Путь к индексу можно увидеть так:
+
+```shell
+git rev-parse --git-path index
+```
+
+А исправить всё это вот так:
+
+```shell
+rm "$(git rev-parse --git-path index)"
+git reset
+git status
+```
